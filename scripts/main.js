@@ -1,5 +1,6 @@
 import { BG3CraftingApp, setSocket } from "./craftingApp.js";
 import { RecipeManager } from "./recipeManager.js"; // Импорт менеджера
+import { RecipeConstructorApp } from "./recipeConstructor.js";
 
 // Регистрация socketlib
 let socket;
@@ -87,16 +88,24 @@ Hooks.once("init", () => {
     // Инициализация настроек менеджера
     RecipeManager.initialize();
 
-    // Экспорт API для DLC
+    // Экспорт API для DLC и макросов
     const bmcModule = game.modules.get("blue-man-crafting");
     if (bmcModule) {
         bmcModule.api = {
             registerDLC: (dlcData) => {
                 RecipeManager.registerDLC(dlcData);
-            }
+            },
+            openRecipeConstructor: () => new RecipeConstructorApp().render(true),
+            RecipeConstructorApp: RecipeConstructorApp
         };
         console.log("BG3 Crafting | API Exported");
     }
+
+    // Экспорт в глобальный scope и game.bmc для вызовов из макросов
+    game.bmc = game.bmc || {};
+    game.bmc.RecipeConstructorApp = RecipeConstructorApp;
+    game.bmc.openRecipeConstructor = () => new RecipeConstructorApp().render(true);
+    globalThis.RecipeConstructorApp = RecipeConstructorApp;
 });
 
 function appendCraftingHeaderControls(app, controls) {

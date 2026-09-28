@@ -41,13 +41,13 @@
                 <i class="fas fa-book-open"></i>
                 <span>Изучить рецепт</span>
             </div>
-            {{#if user.isGM}}
+            {{#if (or isGM user.isGM)}}
             <div class="gm-controls">
-                <button class="gm-add-recipe-btn" data-tooltip="Открыть конструктор рецептов (только для ГМ)">
+                <button type="button" class="gm-add-recipe-btn" data-tooltip="Открыть конструктор рецептов (только для ГМ)">
                     <i class="fas fa-plus"></i>
                     <span>Добавить</span>
                 </button>
-                <button class="gm-reset-btn" data-tooltip="Очистить все пользовательские рецепты (только для ГМ)">
+                <button type="button" class="gm-reset-btn" data-tooltip="Очистить все пользовательские рецепты (только для ГМ)">
                     <i class="fas fa-trash"></i>
                     <span>Очистить</span>
                 </button>
@@ -193,12 +193,15 @@
                     <div class="result-slot rarity-{{resultItem.rarity}}" data-uuid="{{resultItem.uuid}}"
                         data-category-id="{{resultItem.categoryId}}" data-name="{{resultItem.name}}">
                         <img src="{{resultItem.img}}" class="slot-image">
+                        {{#if (gt resultItem.qty 1)}}
+                        <span class="slot-qty" style="position: absolute; bottom: 2px; right: 4px; background: rgba(0,0,0,0.85); color: #f0d8a7; font-size: 11px; font-weight: bold; padding: 1px 4px; border-radius: 3px; border: 1px solid rgba(220,177,116,0.6); pointer-events: none;">x{{resultItem.qty}}</span>
+                        {{/if}}
                     </div>
                     {{#if isBlueprint}}
                     <button class="variant-btn next" data-action="next-variant" style="position:absolute; right:-35px; width:25px; height:25px; border-radius:50%; background:#2c2c2c; border:1px solid #7c6a5d; color:#c7b5a1; cursor:pointer; font-size:12px; display:flex; align-items:center; justify-content:center; z-index:10;"><i class="fas fa-chevron-right"></i></button>
                     {{/if}}
                 </div>
-                <div class="result-name" style="margin-top: 10px;">{{resultItem.name}}</div>
+                <div class="result-name" style="margin-top: 10px;">{{resultItem.name}}{{#if (gt resultItem.qty 1)}} (x{{resultItem.qty}}){{/if}}</div>
 
                 {{else}}
                 <div class="result-slot" style="opacity: 0.3;">

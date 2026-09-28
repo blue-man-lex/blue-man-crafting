@@ -366,10 +366,16 @@ export class BG3CraftingApp extends Application {
         });
 
         // Управление пользовательскими рецептами (для ГМ)
-        html[0].querySelector('.gm-reset-btn')?.addEventListener('click', this._onGMReset.bind(this));
-        html[0].querySelector('.gm-add-recipe-btn')?.addEventListener('click', (e) => {
+        const $appHtml = $(html[0] || html);
+        $appHtml.find('.gm-reset-btn').off('click').on('click', this._onGMReset.bind(this));
+        $appHtml.find('.gm-add-recipe-btn').off('click').on('click', (e) => {
             e.preventDefault();
-            new RecipeConstructorApp().render(true);
+            try {
+                new RecipeConstructorApp().render(true);
+            } catch (err) {
+                console.error("BMC | Ошибка открытия конструктора рецептов:", err);
+                ui.notifications.error("Не удалось открыть конструктор рецептов: " + err.message);
+            }
         });
 
         // Обработчики для выпадающего меню игроков
@@ -1800,26 +1806,29 @@ export class BG3CraftingApp extends Application {
                     }
                 }
             }
-            const qtyToAdd = (recipe.isBlueprint && this.state.resultItem) ? this.state.resultItem.qty : (recipe.result?.qty || 1); // Берем количество из рецепта или стейта
+            const qtyToAdd = (recipe.isBlueprint && this.state.resultItem) ? (this.state.resultItem.qty || 1) : (recipe.result?.qty || 1); // Берем количество из рецепта или стейта
+            const shouldStack = recipe.result?.stackable !== false; // По умолчанию true (складывать в стопку)
 
-            // 1. Пытаемся найти существующий предмет в инвентаре
-            // Ищем по имени ИЛИ по исходному ID (sourceId), если он есть
-            const existingItem = this.actor.items.find(i =>
-                i.name.toLowerCase().trim() === itemData.name.toLowerCase().trim() &&
-                i.type === itemData.type
-            );
+            // 1. Пытаемся найти существующий предмет в инвентаре (только если включено складывание в стопку)
+            let existingItem = null;
+            if (shouldStack) {
+                existingItem = this.actor.items.find(i =>
+                    i.name.toLowerCase().trim() === itemData.name.toLowerCase().trim() &&
+                    i.type === itemData.type
+                );
+            }
 
             if (existingItem) {
-                // 2. Если предмет найден, увеличиваем его количество
+                // 2. Если предмет найден и разрешено объединять, увеличиваем его количество
                 const newQty = (existingItem.system.quantity || 1) + qtyToAdd;
                 await existingItem.update({"system.quantity": newQty});
                 ui.notifications.info(`Обновлено количество: ${existingItem.name} (+${qtyToAdd})`);
             } else {
-                // 3. Если предмета нет, создаем новый с правильным количеством
+                // 3. Если предмета нет или складывание в стопку отключено, создаем отдельный предмет с нужным количеством
                 itemData.system = itemData.system || {};
                 itemData.system.quantity = qtyToAdd;
                 await this.actor.createEmbeddedDocuments("Item", [itemData]);
-                ui.notifications.info(`Создано: ${itemData.name}`);
+                ui.notifications.info(`Создано: ${itemData.name}${qtyToAdd > 1 ? ` (x${qtyToAdd})` : ''}`);
             }
 
             await this._prepareRecipeView(this.state.selectedRecipe);

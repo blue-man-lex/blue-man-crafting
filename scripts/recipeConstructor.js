@@ -1,17 +1,32 @@
-export class RecipeConstructorApp extends FormApplication {
-    constructor() {
-        super();
+import { RecipeManager } from "./recipeManager.js";
+
+export class RecipeConstructorApp extends Application {
+    constructor(options = {}) {
+        super(options);
         this.ingredients = [];
         this.result = null;
+        this.resultQty = 1;
+        this.resultStackable = true;
         this.category = null;
         this.subcategory = null;
         this.isNewSubcategory = false;
         
-        // 1. Базовые (вшитые) категории
+        // 1. Загружаем актуальные категории из RecipeManager (включая все активные DLC)
+        let managerCategories = {};
+        try {
+            const mgrData = RecipeManager.getData();
+            if (mgrData && mgrData.categories) {
+                managerCategories = foundry.utils.duplicate(mgrData.categories);
+            }
+        } catch (e) {
+            console.warn("BMC: Не удалось прочитать категории из RecipeManager", e);
+        }
+
+        // 2. Базовые (вшитые) категории как надежный fallback
         const baseCategories = {
             "ingredients": { name: "Ингредиенты", subcategories: { "suspension": "Суспензии", "essence": "Эссенции", "salt": "Соли", "ash": "Золы", "vitriol": "Купоросы", "sublimate": "Сублиматы" } },
             "alchemy": { name: "Алхимия", subcategories: { "potions": "Зелья", "elixirs": "Эликсиры", "grenades": "Гранаты", "coatings": "Масла и яды" } },
-            "smithing": { name: "Кузнечное дело", subcategories: { "ammunition": "Амуниция", "mechanisms": "Механизмы", "weapons": "Оружие", "armor": "Доспехи" } }, // Обновленные
+            "smithing": { name: "Кузнечное дело", subcategories: { "ammunition": "Амуниция", "mechanisms": "Механизмы", "weapons": "Оружие", "armor": "Доспехи" } },
             "jewelry": { name: "Ювелирное дело", subcategories: { "gem-cutting": "Огранка камня", "enchantment-dust": "Чародейская пыль" } },
             "leatherworking": { name: "Кожевничество", subcategories: { "leather-armor": "Кожаные доспехи", "tanning": "Дубление кожи" } },
             "cooking": { name: "Кулинария", subcategories: { "rations": "Рационы", "feasts": "Пиры" } },
@@ -20,7 +35,7 @@ export class RecipeConstructorApp extends FormApplication {
             "custom": { name: "Пользовательские", subcategories: { "uncategorized": "Без категории" } }
         };
 
-        // 2. Читаем кастомные подкатегории ГМа напрямую из настроек Foundry
+        // 3. Читаем кастомные подкатегории ГМа напрямую из настроек Foundry
         let customCategories = {};
         try {
             const customData = game.settings.get('blue-man-crafting', 'customRecipes');
@@ -31,21 +46,42 @@ export class RecipeConstructorApp extends FormApplication {
             console.warn("BMC: Не удалось прочитать кастомные категории", e);
         }
 
-        // 3. Склеиваем базу и кастом
+        // 4. Склеиваем базу, DLC и кастом с безопасной нормализацией
         this.categories = { ...baseCategories };
-        // Глубокое объединение подкатегорий
-        for (const [catId, catData] of Object.entries(customCategories)) {
-            if (this.categories[catId]) {
-                this.categories[catId].subcategories = { 
-                    ...this.categories[catId].subcategories, 
-                    ...(catData.subcategories || {})
-                };
-            } else {
-                // Добавляем новые глобальные категории
+
+        // Слияние категорий RecipeManager (включает DLC)
+        for (const [catId, catData] of Object.entries(managerCategories)) {
+            if (!catData || typeof catData !== "object") continue;
+            if (!this.categories[catId]) {
                 this.categories[catId] = {
-                    name: catData.name,
-                    subcategories: catData.subcategories || {}
+                    name: catData.name || catId,
+                    subcategories: {}
                 };
+            }
+            if (catData.subcategories && typeof catData.subcategories === "object") {
+                for (const [sId, sData] of Object.entries(catData.subcategories)) {
+                    if (!sData) continue;
+                    const subName = (typeof sData === "object" ? sData.name : sData) || sId;
+                    this.categories[catId].subcategories[sId] = subName;
+                }
+            }
+        }
+
+        // Слияние кастомных подкатегорий
+        for (const [catId, catData] of Object.entries(customCategories)) {
+            if (!catData || typeof catData !== "object") continue;
+            if (!this.categories[catId]) {
+                this.categories[catId] = {
+                    name: catData.name || catId,
+                    subcategories: {}
+                };
+            }
+            if (catData.subcategories && typeof catData.subcategories === "object") {
+                for (const [sId, sData] of Object.entries(catData.subcategories)) {
+                    if (!sData) continue;
+                    const subName = (typeof sData === "object" ? sData.name : sData) || sId;
+                    this.categories[catId].subcategories[sId] = subName;
+                }
             }
         }
     }
@@ -80,26 +116,37 @@ export class RecipeConstructorApp extends FormApplication {
             isNewSubcategory: this.isNewSubcategory,
             ingredients: this.ingredients,
             showIngredientDrop: this.ingredients.length < 3,
-            result: this.result
+            result: this.result,
+            resultQty: this.resultQty || 1,
+            resultStackable: this.resultStackable ?? true
         };
     }
 
     activateListeners(html) {
-        super.activateListeners(html);
+        const root = (html instanceof jQuery) ? html[0] : (html instanceof HTMLElement ? html : html?.[0] || html);
+        const $html = $(root);
+        super.activateListeners($html);
 
         // Обработка селектов
-        html.find('#categorySelect').change(this._onCategoryChange.bind(this));
-        html.find('#subcategorySelect').change(this._onSubcategoryChange.bind(this));
+        $html.find('#categorySelect').change(this._onCategoryChange.bind(this));
+        $html.find('#subcategorySelect').change(this._onSubcategoryChange.bind(this));
         
         // Обработка кнопок
-        html.find('#clearBtn').click(this._onClearAll.bind(this));
-        html.find('#createRecipeBtn').click(this._onCreateRecipe.bind(this));
+        $html.find('#clearBtn').click(this._onClearAll.bind(this));
+        $html.find('#createRecipeBtn').click(this._onCreateRecipe.bind(this));
 
         // Управление ингредиентами
-        html.find('.qty-minus').click(this._onChangeQty.bind(this, -1));
-        html.find('.qty-plus').click(this._onChangeQty.bind(this, 1));
-        html.find('.remove-ingredient').click(this._onRemoveIngredient.bind(this));
-        html.find('.remove-result').click(this._onRemoveResult.bind(this));
+        $html.find('.qty-minus').click(this._onChangeQty.bind(this, -1));
+        $html.find('.qty-plus').click(this._onChangeQty.bind(this, 1));
+        $html.find('.remove-ingredient').click(this._onRemoveIngredient.bind(this));
+        $html.find('.remove-result').click(this._onRemoveResult.bind(this));
+
+        // Управление результатом (количество и складывание в стопку)
+        $html.find('.result-qty-minus').click(this._onChangeResultQty.bind(this, -1));
+        $html.find('.result-qty-plus').click(this._onChangeResultQty.bind(this, 1));
+        $html.find('#stackResult').change((e) => {
+            this.resultStackable = e.target.checked;
+        });
     }
 
     _onCategoryChange(event) {
@@ -182,12 +229,20 @@ export class RecipeConstructorApp extends FormApplication {
             img: item.img,
             rarity: rarity
         };
+        this.resultQty = 1;
+        this.resultStackable = true;
         this.render(false);
     }
 
     _onChangeQty(delta, event) {
         const index = parseInt(event.currentTarget.dataset.index);
         this.ingredients[index].qty = Math.max(1, this.ingredients[index].qty + delta);
+        this.render(false);
+    }
+
+    _onChangeResultQty(delta, event) {
+        event?.preventDefault?.();
+        this.resultQty = Math.max(1, (parseInt(this.resultQty) || 1) + delta);
         this.render(false);
     }
 
@@ -201,12 +256,16 @@ export class RecipeConstructorApp extends FormApplication {
 
     _onRemoveResult(event) {
         this.result = null;
+        this.resultQty = 1;
+        this.resultStackable = true;
         this.render(false);
     }
 
     _onClearAll(event) {
         this.ingredients = [];
         this.result = null;
+        this.resultQty = 1;
+        this.resultStackable = true;
         this.category = null;
         this.subcategory = null;
         this.isNewSubcategory = false;
@@ -277,6 +336,14 @@ export class RecipeConstructorApp extends FormApplication {
         const categoryName = this.categories[this.category].name;
         const rarity = this.element.find('#raritySelect').val() || "common";
 
+        // Проверяем настройку складывания в стопку
+        const stackCheckbox = this.element.find('#stackResult')[0];
+        if (stackCheckbox !== undefined) {
+            this.resultStackable = stackCheckbox.checked;
+        }
+        const resultQty = Math.max(1, parseInt(this.resultQty) || 1);
+        const resultStackable = this.resultStackable !== false;
+
         const scrollIcons = [
             "icons/sundries/documents/blueprint-magical.webp",
             "icons/sundries/documents/blueprint-recipe-magic.webp",
@@ -292,12 +359,13 @@ export class RecipeConstructorApp extends FormApplication {
             img: randomScrollIcon,
             system: {
                 description: {
-                    value: `<p><strong>Рецепт создания:</strong> ${this.result.name}</p>
+                    value: `<p><strong>Рецепт создания:</strong> ${this.result.name}${resultQty > 1 ? ` x${resultQty}` : ''}</p>
                             <p><strong>Категория:</strong> ${categoryName} - ${subcategoryName}</p>
                             <p><strong>Компоненты:</strong></p>
                             <ul>
                                 ${this.ingredients.map(i => `<li>${i.name} x${i.qty}</li>`).join('')}
                             </ul>
+                            <p><strong>Результат:</strong> ${this.result.name} x${resultQty} (${resultStackable ? 'в стопку' : 'отдельный предмет'})</p>
                             <p><em>Перетащите этот свиток в окно крафта для изучения рецепта.</em></p>`
                 },
                 rarity: rarity,
@@ -318,7 +386,8 @@ export class RecipeConstructorApp extends FormApplication {
                         },
                         result: {
                             uuid: this.result.uuid,
-                            qty: 1
+                            qty: resultQty,
+                            stackable: resultStackable
                         },
                         ingredients: this.ingredients.map(i => ({ type: "item", uuid: i.uuid, qty: i.qty }))
                     }
@@ -326,7 +395,7 @@ export class RecipeConstructorApp extends FormApplication {
             }
         };
 
-        const createAsScroll = this.element.find('#createAsScroll')[0].checked;
+        const createAsScroll = this.element.find('#createAsScroll')[0]?.checked ?? true;
 
         if (createAsScroll) {
             try {
