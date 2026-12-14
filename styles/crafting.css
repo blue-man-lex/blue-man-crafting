@@ -116,7 +116,7 @@
 
 /* ЛЕВАЯ ПАНЕЛЬ */
 
-.craft-sidebar {
+.bg3-craft-container .craft-sidebar {
 
     border-right: 1px solid rgba(220, 177, 116, 0.18);
 
@@ -142,7 +142,7 @@
 
 
 
-.craft-sidebar>h3 {
+.bg3-craft-container .craft-sidebar>h3 {
 
     margin: 4px 6px 6px;
 
@@ -162,7 +162,7 @@
 
 
 
-.recipe-list {
+.bg3-craft-container .recipe-list {
 
     overflow-y: auto;
 
@@ -174,7 +174,7 @@
 
 
 
-.recipe-list {
+.bg3-craft-container .recipe-list {
 
     scrollbar-gutter: stable;
 
@@ -182,7 +182,7 @@
 
 
 
-.category-btn {
+.bg3-craft-container .category-btn {
 
     background: rgba(0, 0, 0, 0.25);
 
@@ -212,7 +212,7 @@
 
 
 
-.category-btn:hover {
+.bg3-craft-container .category-btn:hover {
 
     background:
 
@@ -230,7 +230,7 @@
 
 
 
-.category-btn.active {
+.bg3-craft-container .category-btn.active {
 
     background:
 
@@ -258,7 +258,7 @@
 
 /* ПРАВАЯ ПАНЕЛЬ */
 
-.craft-workspace {
+.bg3-craft-container .craft-workspace {
 
     padding: 14px 22px;
 
@@ -280,7 +280,7 @@
 
 
 
-.section-title {
+.bg3-craft-container .section-title {
 
     text-align: center;
 
@@ -302,7 +302,7 @@
 
 
 
-.craft-stage {
+.bg3-craft-container .craft-stage {
 
     width: 100%;
 
@@ -338,9 +338,9 @@
 
 
 
-.craft-stage::before,
+.bg3-craft-container .craft-stage::before,
 
-.craft-stage::after {
+.bg3-craft-container .craft-stage::after {
 
     content: "";
 
@@ -352,7 +352,7 @@
 
 
 
-.craft-stage::before {
+.bg3-craft-container .craft-stage::before {
 
     inset: 10px;
 
@@ -368,7 +368,7 @@
 
 
 
-.craft-stage::after {
+.bg3-craft-container .craft-stage::after {
 
     inset: -1px;
 
@@ -388,7 +388,7 @@
 
 
 
-.components-area {
+.bg3-craft-container .components-area {
 
     display: flex;
 
@@ -406,7 +406,7 @@
 
 
 
-.slot-container {
+.bg3-craft-container .slot-container {
 
     display: flex;
 
@@ -422,7 +422,7 @@
 
 
 
-.item-slot {
+.bg3-craft-container .item-slot {
 
     width: 80px;
 
@@ -458,7 +458,7 @@
 
 
 
-.item-slot:hover {
+.bg3-craft-container .item-slot:hover {
 
     border-color: rgba(240, 216, 167, 0.9);
 
@@ -476,7 +476,7 @@
 
 
 
-.item-slot.valid {
+.bg3-craft-container .item-slot.valid {
 
     border-color: rgba(76, 209, 55, 0.85);
 
@@ -492,7 +492,7 @@
 
 
 
-.item-slot.valid:not(:hover) {
+.bg3-craft-container .item-slot.valid:not(:hover) {
 
     animation: bmcPulseGlowGold 2.2s ease-in-out infinite;
 
@@ -500,7 +500,7 @@
 
 
 
-.item-slot.invalid {
+.bg3-craft-container .item-slot.invalid {
 
     border-color: rgba(232, 65, 24, 0.9);
 
@@ -516,7 +516,7 @@
 
 
 
-.slot-label {
+.bg3-craft-container .slot-label {
 
     font-size: 0.9em;
 
@@ -536,7 +536,7 @@
 
 /* РЕЗУЛЬТАТ */
 
-.result-area {
+.bg3-craft-container .result-area {
 
     display: flex;
 
@@ -556,7 +556,7 @@
 
 
 
-.result-slot {
+.bg3-craft-container .result-slot {
 
     width: 120px;
 
@@ -590,7 +590,7 @@
 
 
 
-.crafting-info {
+.bg3-craft-container .crafting-info {
 
     font-size: 1.35em;
 
@@ -606,7 +606,7 @@
 
 /* КНОПКИ */
 
-.controls-area {
+.bg3-craft-container .controls-area {
 
     width: 100%;
 
@@ -672,7 +672,7 @@
 
 
 
-.bg3-btn {
+.bg3-crafting-app .bg3-btn {
 
     background: rgba(0, 0, 0, 0.35);
 
@@ -700,7 +700,7 @@
 
 
 
-.bg3-btn:hover {
+.bg3-crafting-app .bg3-btn:hover {
 
     background: rgba(0, 0, 0, 0.5);
 
@@ -720,7 +720,7 @@
 
 
 
-.bg3-btn.main-action {
+.bg3-crafting-app .bg3-btn.main-action {
 
     font-size: 1.2em;
 
@@ -758,7 +758,7 @@
 
 
 
-.bg3-btn.main-action::after {
+.bg3-crafting-app .bg3-btn.main-action::after {
 
     content: "";
 
@@ -782,7 +782,7 @@
 
 
 
-.bg3-btn.main-action:hover {
+.bg3-crafting-app .bg3-btn.main-action:hover {
 
     background:
 
@@ -808,7 +808,7 @@
 
 
 
-.bg3-btn.main-action:hover::after {
+.bg3-crafting-app .bg3-btn.main-action:hover::after {
 
     opacity: 1;
 
@@ -818,7 +818,7 @@
 
 
 
-.bg3-btn:disabled {
+.bg3-crafting-app .bg3-btn:disabled {
 
     opacity: 0.5;
 
@@ -832,7 +832,7 @@
 
 
 
-.bg3-btn.craft-enabled {
+.bg3-crafting-app .bg3-btn.craft-enabled {
 
     border-color: rgba(76, 175, 80, 0.6);
 
@@ -850,7 +850,7 @@
 
 
 
-.bg3-btn.craft-enabled:hover {
+.bg3-crafting-app .bg3-btn.craft-enabled:hover {
 
     border-color: rgba(76, 175, 80, 0.8);
 
@@ -868,7 +868,7 @@
 
 
 
-.bg3-btn.craft-disabled {
+.bg3-crafting-app .bg3-btn.craft-disabled {
 
     border-color: rgba(220, 53, 69, 0.6);
 
@@ -890,7 +890,7 @@
 
 
 
-.bg3-btn.craft-disabled:hover {
+.bg3-crafting-app .bg3-btn.craft-disabled:hover {
 
     border-color: rgba(220, 53, 69, 0.8);
 
@@ -910,7 +910,7 @@
 
 /* Изображения в слотах */
 
-.slot-image {
+.bg3-craft-container .slot-image {
 
     width: 80%;
 
@@ -926,7 +926,7 @@
 
 /* Иконка в result-slot */
 
-.result-slot i.fas.fa-question {
+.bg3-craft-container .result-slot i.fas.fa-question {
 
     font-size: 2.5em;
 
@@ -940,7 +940,7 @@
 
 /* Текст количества */
 
-.slot-qty-text {
+.bg3-craft-container .slot-qty-text {
 
     position: absolute;
 
@@ -964,11 +964,11 @@
 
 
 
-.slot-qty-text.ok {
+.bg3-craft-container .slot-qty-text.ok {
     color: #4cd137;
 }
 
-.slot-qty-text.bad {
+.bg3-craft-container .slot-qty-text.bad {
     color: #ff0000;
 }
 
@@ -980,7 +980,7 @@
 
 /* Базовый класс для анимации пульсации редкости */
 
-.result-slot[class*="rarity-"] {
+.bg3-craft-container .result-slot[class*="rarity-"] {
 
     transition: border-color 0.3s, box-shadow 0.3s;
 
@@ -990,7 +990,7 @@
 
 /* Обычный (Common) - Серый/Белый */
 
-.result-slot.rarity-common {
+.bg3-craft-container .result-slot.rarity-common {
 
     border-color: #a0a0a0;
 
@@ -1002,7 +1002,7 @@
 
 /* Необычный (Uncommon) - Зеленый */
 
-.result-slot.rarity-uncommon {
+.bg3-craft-container .result-slot.rarity-uncommon {
 
     border-color: #45e64a;
 
@@ -1014,7 +1014,7 @@
 
 /* Редкий (Rare) - Голубой */
 
-.result-slot.rarity-rare {
+.bg3-craft-container .result-slot.rarity-rare {
 
     border-color: #00b0f0;
 
@@ -1026,9 +1026,9 @@
 
 /* Очень редкий (Very Rare) - Фиолетовый/Розовый */
 
-.result-slot.rarity-veryRare,
+.bg3-craft-container .result-slot.rarity-veryRare,
 
-.result-slot.rarity-veryrare {
+.bg3-craft-container .result-slot.rarity-veryrare {
     /* на всякий случай оба регистра */
 
     border-color: #d02090;
@@ -1041,7 +1041,7 @@
 
 /* Легендарный (Legendary) - Золотой */
 
-.result-slot.rarity-legendary {
+.bg3-craft-container .result-slot.rarity-legendary {
 
     border-color: #ffbf00;
 
@@ -1056,7 +1056,7 @@
 
 /* Артефакт (Artifact) - Оранжевый/Красный */
 
-.result-slot.rarity-artifact {
+.bg3-craft-container .result-slot.rarity-artifact {
 
     border-color: #ff4500;
 
@@ -1068,32 +1068,32 @@
 
 /* Название предмета тоже подкрасим */
 
-.crafting-info.rarity-common {
+.bg3-craft-container .crafting-info.rarity-common {
     color: #a0a0a0;
 }
 
-.crafting-info.rarity-uncommon {
+.bg3-craft-container .crafting-info.rarity-uncommon {
     color: #45e64a;
     text-shadow: 0 0 5px rgba(69, 230, 74, 0.4);
 }
 
-.crafting-info.rarity-rare {
+.bg3-craft-container .crafting-info.rarity-rare {
     color: #00b0f0;
     text-shadow: 0 0 5px rgba(0, 176, 240, 0.4);
 }
 
-.crafting-info.rarity-veryRare,
-.crafting-info.rarity-veryrare {
+.bg3-craft-container .crafting-info.rarity-veryRare,
+.bg3-craft-container .crafting-info.rarity-veryrare {
     color: #d02090;
     text-shadow: 0 0 5px rgba(208, 32, 144, 0.4);
 }
 
-.crafting-info.rarity-legendary {
+.bg3-craft-container .crafting-info.rarity-legendary {
     color: #ffbf00;
     text-shadow: 0 0 8px rgba(255, 191, 0, 0.6);
 }
 
-.crafting-info.rarity-artifact {
+.bg3-craft-container .crafting-info.rarity-artifact {
     color: #ff4500;
     text-shadow: 0 0 10px rgba(255, 69, 0, 0.6);
 }
@@ -1102,12 +1102,12 @@
 
 /* Скроллбар */
 
-.recipe-list::-webkit-scrollbar {
+.bg3-craft-container .recipe-list::-webkit-scrollbar {
     width: 8px;
     background: rgba(0, 0, 0, 0.2);
 }
 
-.recipe-list::-webkit-scrollbar-thumb {
+.bg3-craft-container .recipe-list::-webkit-scrollbar-thumb {
     background: rgba(220, 177, 116, 0.28);
     border-radius: 10px;
     border: 1px solid rgba(0, 0, 0, 0.35);
@@ -1115,7 +1115,7 @@
 
 
 
-.recipe-discovery {
+.bg3-craft-container .recipe-discovery {
 
     margin-bottom: 15px;
 
@@ -1131,7 +1131,7 @@
 
 
 
-.discovery-slot {
+.bg3-craft-container .discovery-slot {
 
     display: flex;
 
@@ -1163,7 +1163,7 @@
 
 
 
-.discovery-slot:hover {
+.bg3-craft-container .discovery-slot:hover {
 
     background: rgba(220, 177, 116, 0.2);
 
@@ -1175,7 +1175,7 @@
 
 
 
-.discovery-slot i {
+.bg3-craft-container .discovery-slot i {
 
     font-size: 20px;
 
@@ -1187,7 +1187,7 @@
 
 
 
-.discovery-slot span {
+.bg3-craft-container .discovery-slot span {
 
     font-size: 11px;
 
@@ -1201,7 +1201,7 @@
 
 
 
-.discovery-slot.drag-over {
+.bg3-craft-container .discovery-slot.drag-over {
 
     background: rgba(76, 209, 55, 0.2);
 
@@ -1211,7 +1211,7 @@
 
 
 
-.gm-controls {
+.bg3-craft-container .gm-controls {
 
     margin-top: 10px;
 
@@ -1223,14 +1223,14 @@
 
 
 
-.gm-controls {
+.bg3-craft-container .gm-controls {
     display: flex;
     gap: 8px;
     width: 100%;
 }
 
-.gm-add-recipe-btn,
-.gm-reset-btn {
+.bg3-craft-container .gm-add-recipe-btn,
+.bg3-craft-container .gm-reset-btn {
     flex: 1;
     display: flex;
     align-items: center;
@@ -1243,19 +1243,19 @@
     transition: all 0.3s ease;
 }
 
-.gm-add-recipe-btn {
+.bg3-craft-container .gm-add-recipe-btn {
     background: rgba(46, 204, 113, 0.2);
     border: 1px solid #2ecc71;
     color: #2ecc71;
 }
 
-.gm-add-recipe-btn:hover {
+.bg3-craft-container .gm-add-recipe-btn:hover {
     background: rgba(46, 204, 113, 0.4);
     border-color: #2ecc71;
     color: #ffffff;
 }
 
-.gm-reset-btn {
+.bg3-craft-container .gm-reset-btn {
     background: rgba(232, 65, 24, 0.2);
     border: 1px solid #e84118;
     color: #e84118;
@@ -1263,7 +1263,7 @@
 
 
 
-.gm-reset-btn:hover {
+.bg3-craft-container .gm-reset-btn:hover {
 
     background: rgba(232, 65, 24, 0.4);
 
@@ -1275,7 +1275,7 @@
 
 
 
-.gm-reset-btn i {
+.bg3-craft-container .gm-reset-btn i {
 
     font-size: 14px;
 
@@ -1285,7 +1285,7 @@
 
 /* Глобальные категории */
 
-.global-category {
+.bg3-craft-container .global-category {
 
     margin-bottom: 5px;
 
@@ -1293,7 +1293,7 @@
 
 
 
-.craft-sidebar h3 {
+.bg3-craft-container .craft-sidebar h3 {
 
     text-align: center;
 
@@ -1313,7 +1313,7 @@
 
 
 
-.global-header {
+.bg3-craft-container .global-header {
 
     padding: 11px 10px;
 
@@ -1347,7 +1347,7 @@
 
 
 
-.global-header>i.fas:last-child {
+.bg3-craft-container .global-header>i.fas:last-child {
 
     margin-left: auto;
 
@@ -1359,7 +1359,7 @@
 
 
 
-.global-header:hover>i.fas:last-child {
+.bg3-craft-container .global-header:hover>i.fas:last-child {
 
     transform: translateX(1px);
 
@@ -1367,7 +1367,7 @@
 
 
 
-.global-header:hover {
+.bg3-craft-container .global-header:hover {
 
     background: rgba(220, 177, 116, 0.15);
 
@@ -1377,7 +1377,7 @@
 
 
 
-.category-icon {
+.bg3-craft-container .category-icon {
 
     display: flex;
 
@@ -1397,7 +1397,7 @@
 
 
 
-.category-icon::before {
+.bg3-craft-container .category-icon::before {
 
     font-size: 1.2em;
 
@@ -1407,7 +1407,7 @@
 
 
 
-.category-name {
+.bg3-craft-container .category-name {
 
     flex: 1;
 
@@ -1421,7 +1421,7 @@
 
 
 
-.category-chevron {
+.bg3-craft-container .category-chevron {
 
     margin-left: auto;
 
@@ -1433,7 +1433,7 @@
 
 
 
-.subcategory-header:hover>i.fas:last-child {
+.bg3-craft-container .subcategory-header:hover>i.fas:last-child {
 
     transform: translateX(1px);
 
@@ -1441,7 +1441,7 @@
 
 
 
-.subcategory-header:hover {
+.bg3-craft-container .subcategory-header:hover {
 
     background: rgba(220, 177, 116, 0.08);
 
@@ -1451,7 +1451,7 @@
 
 
 
-.subcategory-header i {
+.bg3-craft-container .subcategory-header i {
 
     font-size: 11px;
 
@@ -1461,7 +1461,7 @@
 
 
 
-.subcategory-content {
+.bg3-craft-container .subcategory-content {
 
     padding: 5px 10px 8px 20px;
 
@@ -1473,7 +1473,7 @@
 
 
 
-.group-content {
+.bg3-craft-container .group-content {
 
     animation: bmcFadeIn 180ms ease-out;
 
@@ -1481,7 +1481,7 @@
 
 
 
-.recipe-item {
+.bg3-craft-container .recipe-item {
 
     transform: translateX(0);
 
@@ -1491,7 +1491,7 @@
 
 
 
-.recipe-item:hover {
+.bg3-craft-container .recipe-item:hover {
 
     transform: translateX(3px);
 
@@ -1509,7 +1509,7 @@
 
 .bg3-crafting-app .category-icon::before,
 .bg3-crafting-app .subcategory-header::before {
-    font-family: "Font Awesome 6 Pro", "Font Awesome 6 Free", sans-serif !important;
+    font-family: var(--font-awesome), "Font Awesome 7 Pro", "Font Awesome 7 Free", "Font Awesome 6 Pro", "Font Awesome 6 Free", sans-serif !important;
     font-weight: 900 !important;
     font-style: normal !important;
     line-height: 1;
@@ -1528,7 +1528,7 @@
 
 
 
-.subcategory-header {
+.bg3-craft-container .subcategory-header {
 
     padding: 8px 10px;
 
@@ -1558,7 +1558,7 @@
 
 }
 
-.subcategory-header>i.fas:last-child {
+.bg3-craft-container .subcategory-header>i.fas:last-child {
 
     margin-left: auto;
 
@@ -1568,13 +1568,13 @@
 
 }
 
-.subcategory-header:hover>i.fas:last-child {
+.bg3-craft-container .subcategory-header:hover>i.fas:last-child {
 
     transform: translateX(1px);
 
 }
 
-.subcategory-header:hover {
+.bg3-craft-container .subcategory-header:hover {
 
     background: rgba(220, 177, 116, 0.08);
 
@@ -1582,7 +1582,7 @@
 
 }
 
-.subcategory-header i {
+.bg3-craft-container .subcategory-header i {
 
     font-size: 11px;
 
@@ -1590,7 +1590,7 @@
 
 }
 
-.subcategory-recipe-count {
+.bg3-craft-container .subcategory-recipe-count {
 
     position: absolute;
 
@@ -1791,7 +1791,7 @@
 
 /* Группы рецептов (Аккордеон) */
 
-.group-header {
+.bg3-craft-container .group-header {
 
     padding: 10px;
 
@@ -1817,7 +1817,7 @@
 
 
 
-.group-header:hover {
+.bg3-craft-container .group-header:hover {
 
     background: rgba(220, 177, 116, 0.1);
 
@@ -1825,7 +1825,7 @@
 
 
 
-.group-content {
+.bg3-craft-container .group-content {
 
     padding-left: 10px;
 
@@ -2159,7 +2159,7 @@
 
 /* Статус алхимического набора */
 
-.kit-status {
+.bg3-craft-container .kit-status {
 
     width: 100%;
 
@@ -2191,7 +2191,7 @@
 
 
 
-.kit-status.valid {
+.bg3-craft-container .kit-status.valid {
 
     background: rgba(76, 209, 55, 0.15);
 
@@ -2203,7 +2203,7 @@
 
 
 
-.kit-status.invalid {
+.bg3-craft-container .kit-status.invalid {
 
     background: rgba(232, 65, 24, 0.15);
 
@@ -2237,7 +2237,7 @@
 
 /* Обновляем кнопку рецепта, чтобы глаз встал в ряд */
 
-.recipe-item {
+.bg3-craft-container .recipe-item {
 
     display: flex;
 
@@ -2250,7 +2250,7 @@
 
 
 /* Заголовок рецептов с выбором игрока */
-.recipe-header {
+.bg3-craft-container .recipe-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -2261,7 +2261,7 @@
     border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-.recipe-header h3 {
+.bg3-craft-container .recipe-header h3 {
     margin: 0;
     color: #f39c12;
     font-size: 16px;
@@ -2269,12 +2269,12 @@
 }
 
 /* Выпадающее меню игроков */
-.player-selector .dropdown {
+.bg3-craft-container .player-selector .dropdown {
     position: relative;
     display: inline-block;
 }
 
-.player-selector .dropdown-toggle {
+.bg3-craft-container .player-selector .dropdown-toggle {
     background: rgba(0, 0, 0, 0.35);
     border: 1px solid rgba(220, 177, 116, 0.22);
     border-radius: 6px;
@@ -2291,22 +2291,22 @@
     box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.5);
 }
 
-.player-selector .dropdown-toggle:hover {
+.bg3-craft-container .player-selector .dropdown-toggle:hover {
     background: rgba(0, 0, 0, 0.5);
     border-color: rgba(240, 216, 167, 0.75);
     color: #fff1c6;
 }
 
-.player-selector .dropdown-toggle i {
+.bg3-craft-container .player-selector .dropdown-toggle i {
     font-size: 10px;
     transition: transform 0.2s ease;
 }
 
-.player-selector .dropdown.show .dropdown-toggle i {
+.bg3-craft-container .player-selector .dropdown.show .dropdown-toggle i {
     transform: rotate(180deg);
 }
 
-.player-selector .dropdown-menu {
+.bg3-craft-container .player-selector .dropdown-menu {
     position: absolute;
     top: 100%;
     right: 0;
@@ -2326,11 +2326,11 @@
     backdrop-filter: blur(5px);
 }
 
-.player-selector .dropdown.show .dropdown-menu {
+.bg3-craft-container .player-selector .dropdown.show .dropdown-menu {
     display: block;
 }
 
-.player-selector .dropdown-item {
+.bg3-craft-container .player-selector .dropdown-item {
     display: block;
     padding: 8px 12px;
     color: #e6c990;
@@ -2341,18 +2341,18 @@
     text-align: center;
 }
 
-.player-selector .dropdown-item:last-child {
+.bg3-craft-container .player-selector .dropdown-item:last-child {
     border-bottom: none;
 }
 
-.player-selector .dropdown-item:hover {
+.bg3-craft-container .player-selector .dropdown-item:hover {
     background:
         linear-gradient(90deg, rgba(220, 177, 116, 0.18), rgba(0, 0, 0, 0.15)),
         rgba(0, 0, 0, 0.22);
     color: #fff1c6;
 }
 
-.player-selector .dropdown-item.active {
+.bg3-craft-container .player-selector .dropdown-item.active {
     background:
         linear-gradient(90deg, rgba(220, 177, 116, 0.28), rgba(0, 0, 0, 0.12)),
         rgba(0, 0, 0, 0.25);
@@ -2364,7 +2364,7 @@
 
 /* Стили для глаза знаний */
 
-.knowledge-toggle {
+.bg3-craft-container .knowledge-toggle {
 
     cursor: pointer;
 
@@ -2382,7 +2382,7 @@
 
 
 
-.knowledge-toggle:hover {
+.bg3-craft-container .knowledge-toggle:hover {
 
     background: rgba(255, 255, 255, 0.1);
 
@@ -2392,7 +2392,7 @@
 
 
 
-.knowledge-toggle.known {
+.bg3-craft-container .knowledge-toggle.known {
 
     color: #4cd137;
     /* Зеленый - изучено */
@@ -2403,13 +2403,47 @@
 
 
 
-.knowledge-toggle.unknown {
+.bg3-craft-container .knowledge-toggle.unknown {
 
     color: #7f8c8d;
     /* Серый - не изучено */
 
     opacity: 0.5;
 
+}
+
+/* Глазик массового переключения для подкатегории */
+.bg3-craft-container .subcategory-knowledge-toggle {
+    position: absolute;
+    left: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    font-size: 12px !important;
+    padding: 4px;
+    border-radius: 50%;
+    transition: all 0.2s;
+    z-index: 2;
+}
+
+.bg3-craft-container .subcategory-knowledge-toggle:hover {
+    background: rgba(255, 255, 255, 0.12);
+    transform: translateY(-50%) scale(1.2);
+}
+
+.bg3-craft-container .subcategory-knowledge-toggle.known {
+    color: #4cd137;
+    opacity: 1 !important;
+}
+
+.bg3-craft-container .subcategory-knowledge-toggle.partial {
+    color: #fbc531;
+    opacity: 0.9 !important;
+}
+
+.bg3-craft-container .subcategory-knowledge-toggle.unknown {
+    color: #7f8c8d;
+    opacity: 0.55 !important;
 }
 
 /* ==========================================
@@ -2575,7 +2609,7 @@
     padding: 5px;
 }
 
-.scroll-card {
+.bmc-scrolls-container .scroll-card {
     background: rgba(0, 0, 0, 0.4);
     border: 1px solid rgba(220, 177, 116, 0.2);
     border-radius: 8px;
@@ -2591,13 +2625,13 @@
     min-height: 160px;
 }
 
-.scroll-card:hover {
+.bmc-scrolls-container .scroll-card:hover {
     box-shadow:
         inset 0 0 10px rgba(0, 0, 0, 0.3),
         0 5px 15px rgba(0, 0, 0, 0.5);
 }
 
-.scroll-card .card-icon {
+.bmc-scrolls-container .scroll-card .card-icon {
     width: 70px;
     height: 70px;
     border: 2px solid rgba(220, 177, 116, 0.3);
@@ -2607,13 +2641,13 @@
     position: relative;
 }
 
-.scroll-card .card-icon img {
+.bmc-scrolls-container .scroll-card .card-icon img {
     width: 100%;
     height: 100%;
     object-fit: cover;
 }
 
-.scroll-card .card-name {
+.bmc-scrolls-container .scroll-card .card-name {
     font-size: 13px;
     font-weight: bold;
     text-align: center;
@@ -2629,37 +2663,37 @@
 }
 
 /* Редкость в сетке */
-.scroll-card.rarity-common .card-icon {
+.bmc-scrolls-container .scroll-card.rarity-common .card-icon {
     border-color: #a0a0a0;
 }
 
-.scroll-card.rarity-uncommon .card-icon {
+.bmc-scrolls-container .scroll-card.rarity-uncommon .card-icon {
     border-color: #45e64a;
     box-shadow: 0 0 10px rgba(69, 230, 74, 0.3);
 }
 
-.scroll-card.rarity-rare .card-icon {
+.bmc-scrolls-container .scroll-card.rarity-rare .card-icon {
     border-color: #00b0f0;
     box-shadow: 0 0 10px rgba(0, 176, 240, 0.3);
 }
 
-.scroll-card.rarity-veryRare .card-icon,
-.scroll-card.rarity-veryrare .card-icon {
+.bmc-scrolls-container .scroll-card.rarity-veryRare .card-icon,
+.bmc-scrolls-container .scroll-card.rarity-veryrare .card-icon {
     border-color: #d02090;
     box-shadow: 0 0 10px rgba(208, 32, 144, 0.3);
 }
 
-.scroll-card.rarity-legendary .card-icon {
+.bmc-scrolls-container .scroll-card.rarity-legendary .card-icon {
     border-color: #ffbf00;
     box-shadow: 0 0 12px rgba(255, 191, 0, 0.4);
 }
 
-.scroll-card.rarity-artifact .card-icon {
+.bmc-scrolls-container .scroll-card.rarity-artifact .card-icon {
     border-color: #ff4500;
     box-shadow: 0 0 15px rgba(255, 69, 0, 0.5);
 }
 
-.scroll-card .card-action {
+.bmc-scrolls-container .scroll-card .card-action {
     margin-top: auto;
     width: 100%;
 }
@@ -2678,20 +2712,20 @@
     font-weight: bold;
 }
 
-.scroll-card:hover .bmc-learn-mini-btn {
+.bmc-scrolls-container .scroll-card:hover .bmc-learn-mini-btn {
     background: rgba(220, 177, 116, 0.25);
     border-color: #f0d8a7;
     color: #fff1c6;
 }
 
-.no-scrolls {
+.bmc-scrolls-container .no-scrolls {
     grid-column: 1 / -1;
     text-align: center;
     padding: 50px;
     opacity: 0.6;
 }
 
-.no-scrolls i {
+.bmc-scrolls-container .no-scrolls i {
     font-size: 50px;
     display: block;
     margin-bottom: 15px;
@@ -2700,55 +2734,55 @@
 /* ПОДСВЕТКА НАЛИЧИЯ ИНГРЕДИЕНТОВ В СПИСКЕ РЕЦЕПТОВ */
 
 /* Желтый: есть хотя бы один ингредиент */
-.recipe-item.status-partial {
+.bg3-craft-container .recipe-item.status-partial {
     border-left: 3px solid rgba(243, 156, 18, 0.8) !important;
     background: linear-gradient(90deg, rgba(243, 156, 18, 0.12), transparent 80%) !important;
 }
 
-.recipe-item.status-partial:hover {
+.bg3-craft-container .recipe-item.status-partial:hover {
     background: linear-gradient(90deg, rgba(243, 156, 18, 0.2), transparent 80%) !important;
 }
 
 /* Зеленый: есть ВСЕ необходимые ингредиенты (можно крафтить) */
-.recipe-item.status-ready {
+.bg3-craft-container .recipe-item.status-ready {
     border-left: 3px solid rgba(76, 209, 55, 0.8) !important;
     background: linear-gradient(90deg, rgba(76, 209, 55, 0.15), transparent 80%) !important;
 }
 
-.recipe-item.status-ready:hover {
+.bg3-craft-container .recipe-item.status-ready:hover {
     background: linear-gradient(90deg, rgba(76, 209, 55, 0.25), transparent 80%) !important;
 }
 
 /* Приоритет для активного элемента, но сохраняем цвет статуса в виде полоски */
-.recipe-item.active.status-ready {
+.bg3-craft-container .recipe-item.active.status-ready {
     border-left: 4px solid rgba(76, 209, 55, 1) !important;
 }
 
-.recipe-item.active.status-partial {
+.bg3-craft-container .recipe-item.active.status-partial {
     border-left: 4px solid rgba(243, 156, 18, 1) !important;
 }
 
 /* --- Recipe Constructor --- */
 .bmc-recipe-constructor { height: 100%; display: flex; flex-direction: column; }
-.constructor-layout { display: flex; gap: 20px; flex: 1; padding: 15px; }
-.left-panel { flex: 1; display: flex; flex-direction: column; gap: 15px; border-right: 1px solid rgba(220,177,116,0.3); padding-right: 15px; }
-.right-panel { flex: 1; display: flex; flex-direction: column; gap: 15px; }
-.panel-title { color: #f0d8a7; border-bottom: 1px solid rgba(220,177,116,0.5); padding-bottom: 5px; margin-top: 0; }
+.bmc-recipe-constructor .constructor-layout { display: flex; gap: 20px; flex: 1; padding: 15px; }
+.bmc-recipe-constructor .left-panel { flex: 1; display: flex; flex-direction: column; gap: 15px; border-right: 1px solid rgba(220,177,116,0.3); padding-right: 15px; }
+.bmc-recipe-constructor .right-panel { flex: 1; display: flex; flex-direction: column; gap: 15px; }
+.bmc-recipe-constructor .panel-title { color: #f0d8a7; border-bottom: 1px solid rgba(220,177,116,0.5); padding-bottom: 5px; margin-top: 0; }
 .bmc-recipe-constructor .form-group label { display: block; color: #dcb174; margin-bottom: 5px; font-weight: bold; }
 .bmc-recipe-constructor .form-group select, .bmc-recipe-constructor .form-group input { width: 100%; background: rgba(0,0,0,0.5); color: #f0d8a7; border: 1px solid rgba(220,177,116,0.4); padding: 5px; border-radius: 4px; }
-.drop-zone { border: 2px dashed rgba(220,177,116,0.4); border-radius: 8px; padding: 20px; text-align: center; color: rgba(220,177,116,0.7); background: rgba(0,0,0,0.2); transition: all 0.2s; display: flex; flex-direction: column; gap: 10px; cursor: pointer; }
-.drop-zone:hover { background: rgba(220,177,116,0.1); border-color: #dcb174; color: #f0d8a7; }
-.drop-zone i { font-size: 24px; }
-.ingredient-item, .result-item { display: flex; align-items: center; gap: 10px; background: rgba(0,0,0,0.4); border: 1px solid rgba(220,177,116,0.3); padding: 5px; border-radius: 4px; margin-bottom: 5px; }
-.ingredient-item img, .result-item img { width: 40px; height: 40px; border-radius: 4px; }
-.ingredient-info { flex: 1; display: flex; flex-direction: column; }
-.ingredient-name, .result-name { color: #f0d8a7; font-weight: bold; }
-.ingredient-slot { font-size: 11px; color: rgba(220,177,116,0.7); }
-.qty-controls { display: flex; align-items: center; gap: 5px; }
-.qty-controls button { width: 20px; height: 20px; padding: 0; display: flex; align-items: center; justify-content: center; background: rgba(220,177,116,0.2); border: 1px solid rgba(220,177,116,0.5); color: #f0d8a7; border-radius: 4px; cursor: pointer; }
-.qty-controls button:hover { background: rgba(220,177,116,0.4); }
-.qty-controls .qty { color: #fff; width: 20px; text-align: center; }
-.remove-ingredient, .remove-result { background: none; border: none; color: #e84118; cursor: pointer; padding: 5px; }
-.remove-ingredient:hover, .remove-result:hover { color: #ff6b47; text-shadow: 0 0 5px rgba(232,65,24,0.5); }
-.sheet-footer { padding: 15px; display: flex; justify-content: flex-end; gap: 10px; border-top: 1px solid rgba(220,177,116,0.3); }
+.bmc-recipe-constructor .drop-zone { border: 2px dashed rgba(220,177,116,0.4); border-radius: 8px; padding: 20px; text-align: center; color: rgba(220,177,116,0.7); background: rgba(0,0,0,0.2); transition: all 0.2s; display: flex; flex-direction: column; gap: 10px; cursor: pointer; }
+.bmc-recipe-constructor .drop-zone:hover { background: rgba(220,177,116,0.1); border-color: #dcb174; color: #f0d8a7; }
+.bmc-recipe-constructor .drop-zone i { font-size: 24px; }
+.bmc-recipe-constructor .ingredient-item, .bmc-recipe-constructor .result-item { display: flex; align-items: center; gap: 10px; background: rgba(0,0,0,0.4); border: 1px solid rgba(220,177,116,0.3); padding: 5px; border-radius: 4px; margin-bottom: 5px; }
+.bmc-recipe-constructor .ingredient-item img, .bmc-recipe-constructor .result-item img { width: 40px; height: 40px; border-radius: 4px; }
+.bmc-recipe-constructor .ingredient-info { flex: 1; display: flex; flex-direction: column; }
+.bmc-recipe-constructor .ingredient-name, .bg3-crafting-app .result-name { color: #f0d8a7; font-weight: bold; }
+.bmc-recipe-constructor .ingredient-slot { font-size: 11px; color: rgba(220,177,116,0.7); }
+.bmc-recipe-constructor .qty-controls { display: flex; align-items: center; gap: 5px; }
+.bmc-recipe-constructor .qty-controls button { width: 20px; height: 20px; padding: 0; display: flex; align-items: center; justify-content: center; background: rgba(220,177,116,0.2); border: 1px solid rgba(220,177,116,0.5); color: #f0d8a7; border-radius: 4px; cursor: pointer; }
+.bmc-recipe-constructor .qty-controls button:hover { background: rgba(220,177,116,0.4); }
+.bmc-recipe-constructor .qty-controls .qty { color: #fff; width: 20px; text-align: center; }
+.bmc-recipe-constructor .remove-ingredient, .bmc-recipe-constructor .remove-result { background: none; border: none; color: #e84118; cursor: pointer; padding: 5px; }
+.bmc-recipe-constructor .remove-ingredient:hover, .bmc-recipe-constructor .remove-result:hover { color: #ff6b47; text-shadow: 0 0 5px rgba(232,65,24,0.5); }
+.bmc-recipe-constructor .sheet-footer { padding: 15px; display: flex; justify-content: flex-end; gap: 10px; border-top: 1px solid rgba(220,177,116,0.3); }
 .bmc-recipe-constructor .form-group select option { background: #1c1c1c; color: #f0d8a7; }

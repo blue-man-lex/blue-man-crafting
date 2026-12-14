@@ -5,12 +5,17 @@ export class CraftingTooltips {
         this.app = app;
         this.activeTooltip = null;
         this.activeSlot = null;
+        this._html = null;
+        this._destroyed = false;
     }
 
     activateListeners(html) {
-        html.on('mouseenter', '.item-slot, .result-slot', this._onMouseEnter.bind(this));
-        html.on('mouseleave', '.item-slot, .result-slot', this._onMouseLeave.bind(this));
-        html.on('mousemove', '.item-slot, .result-slot', this._onMouseMove.bind(this));
+        this._destroyed = false;
+        this._html = html;
+        html.off('.bmcTooltips');
+        html.on('mouseenter.bmcTooltips', '.item-slot, .result-slot', this._onMouseEnter.bind(this));
+        html.on('mouseleave.bmcTooltips', '.item-slot, .result-slot', this._onMouseLeave.bind(this));
+        html.on('mousemove.bmcTooltips', '.item-slot, .result-slot', this._onMouseMove.bind(this));
     }
 
     async _onMouseEnter(event) {
@@ -27,24 +32,36 @@ export class CraftingTooltips {
 
         if (uuid) {
             itemData = await RecipeManager.findItemDataInCompendiums(uuid);
+            if (this._destroyed || this.activeSlot !== target) return;
         }
 
         const newTooltip = document.createElement('div');
         newTooltip.className = 'bmc-craft-tooltip';
 
         if (itemData) {
-            const rarity = itemData.system?.rarity || "common";
-            newTooltip.classList.add(`rarity-${rarity.toLowerCase()}`);
+            const rarity = RecipeManager.getItemRarity(itemData);
+            const rarityLabels = {
+                common: "Обычный",
+                uncommon: "Необычный",
+                rare: "Редкий",
+                veryrare: "Очень редкий",
+                legendary: "Легендарный",
+                artifact: "Артефакт"
+            };
+            const rarityLower = rarity.toLowerCase();
+            const rarityLabel = rarityLabels[rarityLower] || rarity;
+            newTooltip.classList.add(`rarity-${rarityLower}`);
 
             let rawDescription = itemData.system?.description?.value || "<i>Нет описания</i>";
             let enrichedDesc = await TextEditor.enrichHTML(rawDescription, { async: true });
+            if (this._destroyed || this.activeSlot !== target) return;
 
             newTooltip.innerHTML = `
                 <div class="tooltip-header">
                     <img class="tooltip-image" src="${itemData.img}" alt="${itemData.name}">
                     <div class="tooltip-info">
                         <div class="item-name">${itemData.name}</div>
-                        <div class="item-type">Предмет - ${rarity}</div>
+                        <div class="item-type">Предмет — ${rarityLabel}</div>
                     </div>
                 </div>
                 <div class="item-description foundry-enriched">${enrichedDesc}</div>
@@ -69,12 +86,16 @@ export class CraftingTooltips {
         }
 
         this._removeTooltip();
+        if (this._destroyed) return;
+        this.activeSlot = target;
         this.activeTooltip = newTooltip;
         document.body.appendChild(this.activeTooltip);
         this._updateTooltipPosition(event);
 
         requestAnimationFrame(() => {
-            if (this.activeTooltip) this.activeTooltip.classList.add('active');
+            if (!this._destroyed && this.activeTooltip === newTooltip) {
+                this.activeTooltip.classList.add('active');
+            }
         });
     }
 
@@ -103,5 +124,14 @@ export class CraftingTooltips {
         }
         this.activeTooltip = null;
         this.activeSlot = null;
+    }
+
+    destroy() {
+        this._destroyed = true;
+        this._removeTooltip();
+        if (this._html) {
+            this._html.off('.bmcTooltips');
+            this._html = null;
+        }
     }
 }

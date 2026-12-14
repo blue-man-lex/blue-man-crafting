@@ -26,7 +26,7 @@ export class BG3CraftingApp extends Application {
         "scrolls": "scribing", "inks": "scribing"
     };
 
-    constructor(actor) {
+    constructor(actor, { registerGlobal = true } = {}) {
         // Адаптивная высота: считаем инструменты в инвентаре перед отрисовкой
         let kitCount = 0;
         if (actor && actor.items) {
@@ -106,11 +106,16 @@ export class BG3CraftingApp extends Application {
 
         // Сохраняем ссылку на приложение для доступа из других диалогов
         game.bmc = game.bmc || {};
-        game.bmc.craftingApp = this;
+        if (registerGlobal) {
+            game.bmc.craftingApp = this;
+        }
         this._scrollPos = 0;
+        this._onDocumentClick = null;
+        this._statusLoadToken = 0;
         this._minigame = {
             running: false,
             rafId: null,
+            timeoutId: null,
             _lastT: null
         };
         this._recipeStatusCache = null;
@@ -308,7 +313,10 @@ export class BG3CraftingApp extends Application {
     activateListeners(html) {
         super.activateListeners(html);
 
-        // Initialize tooltips
+        // Initialize tooltips (clean up previous instance on re-render)
+        if (this.tooltips) {
+            this.tooltips.destroy();
+        }
         this.tooltips = new CraftingTooltips(this);
         this.tooltips.activateListeners(html);
 
@@ -341,6 +349,9 @@ export class BG3CraftingApp extends Application {
         // Обработчики для кнопок ГМ
         html[0].querySelectorAll('.knowledge-toggle').forEach(el => {
             el.addEventListener('click', this._onKnowledgeToggle.bind(this));
+        });
+        html[0].querySelectorAll('.subcategory-knowledge-toggle').forEach(el => {
+            el.addEventListener('click', this._onSubcategoryKnowledgeToggle.bind(this));
         });
 
         // Обработчики для кнопки изучения рецептов (связываем с функцией свитков)
@@ -394,12 +405,16 @@ export class BG3CraftingApp extends Application {
                 item.addEventListener('click', this._onPlayerSelect.bind(this));
             });
 
-            // Закрытие меню при клике вне его
-            document.addEventListener('click', (e) => {
-                if (!dropdownMenu.parentElement.contains(e.target)) {
+            // Закрытие меню при клике вне его (снимаем прошлый слушатель, чтобы не копить при перерисовке)
+            if (this._onDocumentClick) {
+                document.removeEventListener('click', this._onDocumentClick);
+            }
+            this._onDocumentClick = (e) => {
+                if (dropdownMenu.parentElement && !dropdownMenu.parentElement.contains(e.target)) {
                     dropdownMenu.parentElement.classList.remove('show');
                 }
-            });
+            };
+            document.addEventListener('click', this._onDocumentClick);
         }
     }
 
@@ -552,6 +567,78 @@ export class BG3CraftingApp extends Application {
         this.render(true);
     }
 
+    async _onSubcategoryKnowledgeToggle(event) {
+        event.preventDefault();
+        event.stopPropagation(); // Чтобы не сворачивалась/разворачивалась подкатегория
+
+        const el = event.currentTarget;
+        const recipeIds = (el.dataset.recipeIds || "").split(",").filter(Boolean);
+        const subName = el.dataset.subcategoryName || el.dataset.subcategoryId || "";
+        if (!recipeIds.length) return;
+
+        // Сохраняем позицию скролла
+        this._captureRecipeListScroll();
+
+        const isAllKnown = el.dataset.allKnown === "true";
+        const shouldKnow = !isAllKnown; // Если все открыты — скрываем все, иначе открываем все
+
+        const applyBatch = async (targetActor) => {
+            const set = new Set(targetActor.getFlag(RecipeManager.ID, "knownRecipes") || []);
+            for (const id of recipeIds) {
+                if (shouldKnow) set.add(id);
+                else set.delete(id);
+            }
+            await targetActor.setFlag(RecipeManager.ID, "knownRecipes", Array.from(set));
+        };
+
+        if (this.state.selectedPlayerId === "all") {
+            await applyBatch(this.actor);
+
+            const players = game.users.filter(u => !u.isGM && u.character);
+            for (const player of players) {
+                if (player.character.id === this.actor.id) continue;
+                await applyBatch(player.character);
+            }
+
+            if (socket) {
+                socket.executeForEveryone("updateCraftingUI", {
+                    recipeIds,
+                    isKnown: shouldKnow
+                });
+            }
+
+            ui.notifications.info(
+                shouldKnow
+                    ? `Открыто рецептов в «${subName}» для всех игроков: ${recipeIds.length}`
+                    : `Скрыто рецептов в «${subName}» для всех игроков: ${recipeIds.length}`
+            );
+        } else {
+            const selectedUser = game.users.get(this.state.selectedPlayerId);
+            if (!selectedUser || !selectedUser.character) {
+                ui.notifications.error("Не найден актер для выбранного игрока");
+                return;
+            }
+
+            await applyBatch(selectedUser.character);
+
+            if (socket) {
+                socket.executeAsUser("updateCraftingUI", this.state.selectedPlayerId, {
+                    recipeIds,
+                    isKnown: shouldKnow
+                });
+            }
+
+            ui.notifications.info(
+                shouldKnow
+                    ? `Открыто рецептов в «${subName}» для ${selectedUser.name}: ${recipeIds.length}`
+                    : `Скрыто рецептов в «${subName}» для ${selectedUser.name}: ${recipeIds.length}`
+            );
+        }
+
+        this._recipeStatusCache = null;
+        this.render(true);
+    }
+
     async _onVariantArrowClick(event) {
         event.preventDefault();
         const action = event.currentTarget.dataset.action;
@@ -696,6 +783,17 @@ export class BG3CraftingApp extends Application {
             }
         });
 
+        // Вычисляем состояние глазика массового переключения для каждой подкатегории
+        for (const g of globalCategories) {
+            for (const s of g.subcategories) {
+                const toggleable = (s.recipes || []).filter(r => r.canToggle);
+                s.canToggleAll = isGM && toggleable.length > 0;
+                s.allKnown = toggleable.length > 0 && toggleable.every(r => r.isKnown);
+                s.someKnown = !s.allKnown && toggleable.some(r => r.isKnown);
+                s.toggleableIds = toggleable.map(r => r.id).join(",");
+            }
+        }
+
         // Временно отключаем фильтрацию для отладки
         // for (const g of globalCategories) {
         //     g.subcategories = g.subcategories.filter(s => (s.recipes || []).length > 0);
@@ -774,7 +872,10 @@ export class BG3CraftingApp extends Application {
                 content: html,
                 buttons: {},
                 close: () => {
-                    console.log('Диалог закрыт');
+                    if (this._minigame.timeoutId) {
+                        clearTimeout(this._minigame.timeoutId);
+                        this._minigame.timeoutId = null;
+                    }
                     this._stopMinigameRaf();
                     this._minigame.running = false;
                     if (!resolved) {
@@ -791,7 +892,9 @@ export class BG3CraftingApp extends Application {
             dlg.render(true);
 
             // Ждем рендеринга диалога перед запуском анимации
-            setTimeout(() => {
+            this._minigame.timeoutId = setTimeout(() => {
+                this._minigame.timeoutId = null;
+                if (resolved || !this._minigame.running) return;
                 const start = performance.now();
                 let dir = 1;
                 let pos = 0;
@@ -1094,20 +1197,23 @@ export class BG3CraftingApp extends Application {
     // ФОНОВАЯ ЗАГРУЗКА: Проверяет наличие предметов и подкрашивает DOM не подвешивая игру
     async _applyRecipeStatusesAsync(html) {
         if (!this._recipeStatusCache) this._recipeStatusCache = {};
-        
+        const loadToken = ++this._statusLoadToken;
+
         const rawRecipes = RecipeManager.getData().recipes || [];
         const domElement = html[0] || html;
-        
+
         // Выполняем проверки последовательно в фоне, чтобы не спамить базу данных запросами
         for (let index = 0; index < rawRecipes.length; index++) {
+            if (loadToken !== this._statusLoadToken || !this.rendered) return;
             const recipe = rawRecipes[index];
             const rId = `recipe_${index}`;
-            
+
             // Вычисляем только если еще нет в кэше
             if (this._recipeStatusCache[rId] === undefined) {
                 this._recipeStatusCache[rId] = await this._checkRecipeAvailability(recipe);
+                if (loadToken !== this._statusLoadToken || !this.rendered) return;
             }
-            
+
             // Как только узнали статус - красим плашку в интерфейсе
             const status = this._recipeStatusCache[rId];
             if (status) {
@@ -1767,9 +1873,12 @@ export class BG3CraftingApp extends Application {
                     // Change Name
                     const baseName = itemData.name.replace(" (Болванка)", "");
                     itemData.name = `${matData.prefix} ${baseName.toLowerCase()}`;
-                    // Change Rarity
+                    // Change Rarity (поддержка dnd5e v6+ rarities и legacy rarity)
                     if (!itemData.system) itemData.system = {};
                     itemData.system.rarity = matData.rarity;
+                    if (itemData.system.rarities !== undefined) {
+                        itemData.system.rarities = [matData.rarity];
+                    }
                     
                     // Add attack/damage bonuses
                     if (matData.bonus > 0) {
@@ -1878,6 +1987,32 @@ export class BG3CraftingApp extends Application {
         html.find('.subcategory-header').click(this._onSubcategoryHeaderClick.bind(this));
         html.find('.recipe-item').click(this._onRecipeClick.bind(this));
         html.find('.knowledge-toggle').click(this._onKnowledgeToggle.bind(this));
+        html.find('.subcategory-knowledge-toggle').click(this._onSubcategoryKnowledgeToggle.bind(this));
         html.find('.delete-recipe-btn').click(this._onDeleteRecipeClick.bind(this));
+    }
+
+    /** @override */
+    async close(options = {}) {
+        this._statusLoadToken++;
+        if (this._onDocumentClick) {
+            document.removeEventListener('click', this._onDocumentClick);
+            this._onDocumentClick = null;
+        }
+        if (this.tooltips) {
+            this.tooltips.destroy();
+            this.tooltips = null;
+        }
+        if (this._minigame) {
+            if (this._minigame.timeoutId) {
+                clearTimeout(this._minigame.timeoutId);
+                this._minigame.timeoutId = null;
+            }
+            this._stopMinigameRaf();
+            this._minigame.running = false;
+        }
+        if (game.bmc?.craftingApp === this) {
+            game.bmc.craftingApp = null;
+        }
+        return await super.close(options);
     }
 }

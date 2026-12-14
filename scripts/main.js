@@ -54,8 +54,8 @@ async function handleLearnRecipeFromScroll(data, socketdata) {
             return { success: false, error: "Актер не найден" };
         }
         
-        // Создаем временное приложение, но без рендера
-        const tempApp = new BG3CraftingApp(actor);
+        // Создаем временное приложение, но без рендера и без перезаписи активного окна
+        const tempApp = new BG3CraftingApp(actor, { registerGlobal: false });
         // Вызываем обработку рецепта без рендера интерфейса
         await tempApp._processRecipeDiscovery(recipeData, scrollData);
         

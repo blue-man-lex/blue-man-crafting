@@ -183,6 +183,42 @@ export class RecipeManager {
         ui.notifications.info("Резервная копия создана");
     }
 
+    /**
+     * Извлекает редкость предмета (поддержка D&D 5e v6.1.1+ system.rarities и legacy system.rarity)
+     */
+    static getItemRarity(itemData) {
+        if (!itemData?.system) return "common";
+        const order = ["common", "uncommon", "rare", "veryrare", "legendary", "artifact"];
+        const normalize = (val) => {
+            if (typeof val !== "string") return "";
+            const key = val.trim().toLowerCase().replace(/[\s_-]+/g, "");
+            if (key === "veryrare") return "veryRare";
+            if (order.includes(key)) return key;
+            return val.trim();
+        };
+
+        const rawRarities = itemData.system.rarities;
+        let list = [];
+        if (rawRarities instanceof Set) list = Array.from(rawRarities);
+        else if (Array.isArray(rawRarities)) list = rawRarities;
+
+        if (list.length === 0) {
+            const legacy = itemData.system.rarity;
+            if (typeof legacy === "string" && legacy.trim()) list = [legacy];
+            else if (typeof legacy?.value === "string" && legacy.value.trim()) list = [legacy.value];
+        }
+
+        const normalized = list.map(normalize).filter(Boolean);
+        if (normalized.length === 0) return "common";
+        if (normalized.length === 1) return normalized[0];
+
+        return normalized.reduce((best, cur) => {
+            const bi = order.indexOf(best.toLowerCase());
+            const ci = order.indexOf(cur.toLowerCase());
+            return ci > bi ? cur : best;
+        }, normalized[0]);
+    }
+
     static async getItemDisplayInfo(req) {
         let itemIdToFind = null;
         let displayName = "Неизвестно";
@@ -215,7 +251,7 @@ export class RecipeManager {
                     name: displayName === "Предмет" ? itemData.name : displayName,
                     img: itemData.img || defaultImg,
                     // Достаем редкость из системы dnd5e, если нет - считаем обычным
-                    rarity: itemData.system?.rarity || "common"
+                    rarity: this.getItemRarity(itemData)
                 };
             }
         }

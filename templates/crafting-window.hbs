@@ -70,6 +70,15 @@
                         {{#each this.subcategories}}
                         <div class="subcategory-group" data-subcategory="{{this.id}}">
                             <div class="subcategory-header">
+                                {{#if this.canToggleAll}}
+                                <i class="fas fa-eye subcategory-knowledge-toggle {{#if this.allKnown}}known{{else if this.someKnown}}partial{{else}}unknown{{/if}}"
+                                    data-subcategory-id="{{this.id}}"
+                                    data-subcategory-name="{{this.name}}"
+                                    data-recipe-ids="{{this.toggleableIds}}"
+                                    data-all-known="{{this.allKnown}}"
+                                    title="{{#if this.allKnown}}Скрыть все рецепты подкатегории{{else}}Открыть все рецепты подкатегории{{/if}}">
+                                </i>
+                                {{/if}}
                                 <span class="subcategory-icon"></span>
                                 <span>{{this.name}}</span>
                                 <span class="subcategory-recipe-count">{{this.recipes.length}}</span>
